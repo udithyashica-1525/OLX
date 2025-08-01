@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>OLX Clone</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><button type="button">Click me!</button></li>
+                <li><a href="#">Categories</a></li>
+                <li><button type="button">Click me!</button></li>
+                <li><a href="#">Sell</a></li>
+                <li><button type="button">Click me!</button></li>
+                <li><a href="#">Login</a></li>
+                <li><button type="button">Click me!</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-bar">
+            <input type="text" id="search" placeholder="Search for items...">
+            <button onclick="searchItems()">Search</button>
+        </section>
+
+        <section class="items">
+            <h2>Latest Listings</h2>
+            <div class="item-list">
+                <!-- Sample Items -->
+                <div class="item">
+                    <img src="https://tse4.mm.bing.net/th?id=OIP.-lgzi0U2fRZqjfGMYfs7_gHaE7&pid=Api&P=0&h=220" alt="Car Image">
+                    <h3>Ferrari</h3>
+                    <p>As fast as a Cheetah</p>
+                    <span>₹ 200000</span>
+                    <button type="button" class="click-me-button">Click me!</button>
+                </div>
+                <div class="item">
+                    <img src="https://images.pexels.com/photos/1130980/pexels-photo-1130980.jpeg?cs=srgb&dl=assortment-book-bindings-books-1130980.jpg&fm=jpg" alt="Book Image">
+                    <h3>Books</h3>
+                    <p>Perfect history</p>
+                    <span>₹ 1000</span>
+                    <button type="button" class="click-me-button">Click me!</button>
+                </div>
+                <div class="item">
+                    <img src="https://thewondercottage.com/wp-content/uploads/2019/07/img_2515.jpg" alt="TV">
+                    <h3>TV</h3>
+                    <p>A smart LED TV.</p>
+                    <span>₹ 15000</span>
+                    <button type="button" class="click-me-button">Click me!</button>
+                </div>
+                <div class="item">
+                    <img src="https://i5.walmartimages.com/asr/450b920e-b78d-49bb-baa1-abeb9476f747_1.9c3b68062cb0c4350ab101b7d7569b1a.jpeg" alt="sofa">
+                    <h3>Sofa</h3>
+                    <p>Comfortable sofa</p>
+                    <span>₹ 25000</span>
+                    <button type="button" class="click-me-button">Click me!</button>
+                </div>
+                <div class="item">
+                    <img src="https://i.pinimg.com/originals/ce/af/f6/ceaff64e7c7aab04268ae42961886b95.jpg" alt="frameset">
+                    <h3>Frameset</h3>
+                    <p>A beautiful frameset</p>
+                    <span>₹ 2500</span>
+                    <button type="button" class="click-me-button">Click me!</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 OLX Clone. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function searchItems() {
+            const searchTerm = document.getElementById('search').value;
+            alert('You searched for: ' + searchTerm);
+            // Implement search functionality here
+        }
+
+        function addBuyButton(item) {
+            // Create a new Buy button
+            const buyButton = document.createElement('button');
+            buyButton.textContent = 'Buy';
+            buyButton.className = 'buy-button';
+
+            // Add an action for the Buy button (for example, alerting a message)
+            buyButton.onclick = function() {
+                alert(`You are buying: ${item.querySelector('h3').textContent}`);
+            };
+
+            // Append the Buy button to the item
+            item.appendChild(buyButton);
+        }
+
+        // Get all item elements
+        const items = document.querySelectorAll('.item');
+
+        // Attach the addBuyButton function to each "Click me!" button
+        items.forEach(item => {
+            const button = item.querySelector('.click-me-button');
+            button.addEventListener('click', () => addBuyButton(item));
+        });
+    </script>
+</body>
+</html>
